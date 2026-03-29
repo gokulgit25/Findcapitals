@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GeoQuiz – Capitals of the World</title>
+  <meta name="description" content="Test your knowledge of world capitals! Choose a continent and answer questions ranging from easy to hard." />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- ── Site Header ── -->
+  <header class="site-header">
+    <div class="site-logo">🌐 GeoQuiz</div>
+    <div class="site-subtitle">World Capitals Challenge</div>
+  </header>
+
+  <!-- ══════════════════════════════════════════════
+       SCREEN: HOME – Continent Selection
+  ══════════════════════════════════════════════ -->
+  <section id="screen-home" class="screen">
+    <div class="home-intro">
+      <h2>Choose a Region</h2>
+      <p>Test your knowledge of world capitals — from famous cities to obscure gems. Mix of easy and tough questions!</p>
+    </div>
+
+    <div id="continent-grid" class="continent-grid">
+      <!-- Cards injected by JS -->
+    </div>
+
+    <div class="tips-bar">
+      <div class="tip-item">⏱ <span><strong>15 seconds</strong> per question</span></div>
+      <div class="tip-item">⚡ <span><strong>Speed bonus</strong> — faster = more points</span></div>
+      <div class="tip-item">🔥 <span><strong>Streak</strong> — keep answering correctly</span></div>
+      <div class="tip-item">🎯 <span><strong>Easy · Medium · Hard</strong> mix</span></div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════
+       SCREEN: QUIZ
+  ══════════════════════════════════════════════ -->
+  <section id="screen-quiz" class="screen">
+    <!-- Top bar -->
+    <div class="quiz-topbar">
+      <span id="quiz-continent-badge" class="continent-badge"></span>
+      <div class="score-streak">
+        <div class="score-box">
+          <span class="score-label">Score</span>
+          <span id="score-display" class="score-value">0</span>
+        </div>
+        <span id="streak-display"></span>
+      </div>
+      <button id="btn-home-from-quiz" class="btn-text-sm">✕ Quit</button>
+    </div>
+
+    <!-- Progress bar -->
+    <div class="progress-row">
+      <div class="progress-track">
+        <div id="progress-bar-fill" class="progress-fill" style="width:0%"></div>
+      </div>
+      <span id="progress-text" class="progress-text">1 / 12</span>
+    </div>
+
+    <!-- Question card -->
+    <div id="question-card">
+      <div class="card-header">
+        <span id="difficulty-badge" class="difficulty-badge diff-easy">EASY</span>
+        <!-- Timer ring -->
+        <div class="timer-ring" aria-label="Time remaining">
+          <svg width="48" height="48" viewBox="0 0 48 48">
+            <circle id="timer-ring-bg"   cx="24" cy="24" r="20" />
+            <circle id="timer-ring-fill" cx="24" cy="24" r="20"
+              stroke-dasharray="125.7" stroke-dashoffset="0" />
+          </svg>
+          <div id="timer-text">15</div>
+        </div>
+      </div>
+
+      <p id="question-text">What is the capital of …?</p>
+    </div>
+
+    <!-- Options -->
+    <div id="options-grid" class="options-grid">
+      <!-- Buttons injected by JS -->
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════
+       SCREEN: RESULT
+  ══════════════════════════════════════════════ -->
+  <section id="screen-result" class="screen">
+    <div class="result-hero">
+      <div id="result-grade" class="result-grade">
+        <span id="result-grade-emoji" class="grade-emoji">🏆</span>
+        <span id="result-grade-text" class="grade-text">World Expert!</span>
+      </div>
+
+      <div class="result-stats">
+        <div class="stat-pill">
+          <span id="result-score" class="stat-num">0</span>
+          <span class="stat-lbl">Points</span>
+        </div>
+        <div class="stat-pill">
+          <span id="result-correct" class="stat-num">0/12</span>
+          <span class="stat-lbl">Correct</span>
+        </div>
+        <div class="stat-pill">
+          <span id="result-pct" class="stat-num">0%</span>
+          <span class="stat-lbl">Accuracy</span>
+        </div>
+      </div>
+      <p id="result-streak" style="color:var(--text-secondary);font-size:0.9rem;margin-bottom:8px;"></p>
+    </div>
+
+    <!-- Review -->
+    <div class="review-section">
+      <p class="review-title">📋 Answer Review</p>
+      <div id="review-list" class="review-list"></div>
+    </div>
+
+    <div class="result-buttons">
+      <button id="btn-play-again" class="btn-primary">🔄 Play Again</button>
+      <button id="btn-change-continent" class="btn-secondary">🌍 Change Region</button>
+    </div>
+  </section>
+
+  <!-- Feedback toast -->
+  <div id="feedback-toast" class="feedback-toast" aria-live="polite"></div>
+
+  <!-- Scripts -->
+  <script src="js/data.js"></script>
+  <script src="js/quiz.js"></script>
+</body>
+</html>
